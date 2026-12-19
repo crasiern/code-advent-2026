@@ -8,11 +8,11 @@
 
 int code_cracker(std::string bar_code);
 void shift_error_chars(std::string &current_string, std::string possible_strings, std::vector<int> error_index_list);
+long combination_result(int r, int n);
+long factorial(int n);
 char get_next_char(char c, std::string possible_strings);
 std::vector<int> get_error_index_list(std::string bar_code, std::string print_instructions);
 int get_error_index(char error_char, std::string print_instructions);
-
-std::vector<std::string> code_list;
 
 int main()
 {
@@ -23,14 +23,17 @@ int main()
         std::cerr << "Error with file\n";
         return 1;
     }
-     
+
+    int instruction_count = 0;
+
     std::string input{};
     while (std::getline(inf, input))
     {
-        code_list.push_back(input);
-        int test = code_cracker(input);
-        std::cout << test << "\n";
+        instruction_count += code_cracker(input);
     }
+
+    std::cout << "Total number of required instructions is: " << instruction_count << "\n";
+
     return 0;
 }
 
@@ -54,7 +57,7 @@ int code_cracker(std::string bar_code)
         if (instruct_attempt.size() > bar_code.size())
             break;
         
-        for (int i = 0; i < instruct_attempt.size(); i++)
+        for (int i = 0; i < 12; i++)
         {
             std::vector<int> error_index = get_error_index_list(bar_code, instruct_attempt);
             if (error_index.size() == 0)
@@ -63,7 +66,7 @@ int code_cracker(std::string bar_code)
         }
         instruct_attempt += possible_instructions[0];
     }
-
+   // std::cout << bar_code << "\n";
     return -999;
 }
 
@@ -73,6 +76,24 @@ void shift_error_chars(std::string &current_string, std::string possible_strings
     {
         current_string[i] = get_next_char(current_string[i], possible_strings);
     }
+}
+
+long combination_result(int r, int n)
+{
+    if (r == n)
+        return n;
+    return factorial(n) / (factorial(r) * factorial(n - r));
+}
+
+long factorial(int n)
+{ 
+    if (n == 1)
+        return 1;
+
+    long result = factorial(n - 1);        
+
+    result *= n;
+    return result;
 }
 
 char get_next_char(char c, std::string possible_strings)
