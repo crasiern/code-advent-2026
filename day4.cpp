@@ -6,9 +6,8 @@
 
 #define MAGIC_CHAR '?'
 
-int code_cracker(std::string code);
-std::string get_next_instructions(int raw_instructions);
-
+int code_cracker(std::string bar_code);
+std::vector<int> get_error_index_list(std::string bar_code, std::string print_instructions);
 
 std::vector<std::string> code_list;
 
@@ -32,37 +31,53 @@ int main()
     return 0;
 }
 
-int code_cracker(std::string code)
+int code_cracker(std::string bar_code)
 {
     std::vector<char> possible_instructions;
-    for (int i = 0; i < code.size(); i++)
+    for (int i = 0; i < bar_code.size(); i++)
     {
-        if (code[i] != MAGIC_CHAR && std::find(possible_instructions.begin(), possible_instructions.end(), code[i]) == possible_instructions.end())
-            possible_instructions.push_back(code[i]);
+        if (bar_code[i] != MAGIC_CHAR && std::find(possible_instructions.begin(), possible_instructions.end(), bar_code[i]) == possible_instructions.end())
+            possible_instructions.push_back(bar_code[i]);
     }
     
     int min_len = possible_instructions.size();
-    int max_len = code.size();
+    int max_len = bar_code.size();
 
     std::string instruct_attempt(possible_instructions.begin(), possible_instructions.end());
-    std::cout << instruct_attempt << "\n";
+    if (instruct_attempt == "")
+        return 1;
 
-
-//instruct_attempt += (j > instruct_attempt.size()) ? get_next_instructions(j - instruct_attempt.size()) : "";
-
+    std::vector<int> error_index = get_error_index_list(bar_code, instruct_attempt);
+    if (error_index.size() == 0)
+        return instruct_attempt.size();
 
 
     return 0;
 }
 
-std::string get_next_instructions(int raw_instructions)
+/*
+go through instructions with code and return in a vector every index of code that does not match
+
+
+*/
+
+std::vector<int> get_error_index_list(std::string bar_code, std::string print_instructions)
 {
-    std::string instruct_attempt{MAGIC_CHAR};
-    while (instruct_attempt.size() < raw_instructions)
+    std::vector<int> error_index_list;
+    std::string printed_code = "";
+    for (int i = 0; i < bar_code.size(); i++)
     {
-        instruct_attempt += MAGIC_CHAR;
+        for (char c : print_instructions)
+        {
+            printed_code += c;
+        }
     }
-    return instruct_attempt;
+
+    for (int i = 0; i < bar_code.size(); i++)
+    {
+        if (printed_code[i] != bar_code[i] && bar_code[i] != MAGIC_CHAR)
+            error_index_list.push_back(i);
+    }
+
+    return error_index_list;
 }
-
-
