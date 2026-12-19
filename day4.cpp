@@ -8,7 +8,7 @@
 
 int code_cracker(std::string code);
 std::string get_next_instructions(int raw_instructions);
-int code_matcher(std::string instructions, std::string code);
+
 
 std::vector<std::string> code_list;
 
@@ -29,11 +29,6 @@ int main()
         int test = code_cracker(input);
         std::cout << test << "\n";
     }
-
-
-
-
-
     return 0;
 }
 
@@ -49,27 +44,25 @@ int code_cracker(std::string code)
     int min_len = possible_instructions.size();
     int max_len = code.size();
 
+    std::string instruct_attempt(possible_instructions.begin(), possible_instructions.end());
+    std::cout << instruct_attempt << "\n";
+
+
+//instruct_attempt += (j > instruct_attempt.size()) ? get_next_instructions(j - instruct_attempt.size()) : "";
+
+
 
     return 0;
 }
 
 std::string get_next_instructions(int raw_instructions)
 {
-    
-    
+    std::string instruct_attempt{MAGIC_CHAR};
+    while (instruct_attempt.size() < raw_instructions)
+    {
+        instruct_attempt += MAGIC_CHAR;
+    }
+    return instruct_attempt;
 }
 
-int code_matcher(std::string instructions, std::string code)
-{
-    int iteration = 0;
-    while (iteration < code.size())
-    {
-        for(char i_char : instructions)
-        {
-            if (i_char != code[iteration] && code[iteration] != MAGIC_CHAR)
-                return 0;
-            iteration++;
-        }
-    }
-    return 1;
-}
+
