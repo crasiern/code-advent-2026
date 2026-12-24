@@ -8,7 +8,7 @@
 
 int code_cracker(std::string bar_code);
 void shift_error_chars(std::string &current_string, std::string possible_strings, std::vector<int> error_index_list);
-long combination_result(int r, int n);
+long perm_result(int r, int n);
 long factorial(int n);
 char get_next_char(char c, std::string possible_strings);
 std::vector<int> get_error_index_list(std::string bar_code, std::string print_instructions);
@@ -57,7 +57,7 @@ int code_cracker(std::string bar_code)
         if (instruct_attempt.size() > bar_code.size())
             break;
         
-        for (int i = 0; i < 12; i++)
+        for (int i = 0; i < bar_code.size() * 2; i++)
         {
             std::vector<int> error_index = get_error_index_list(bar_code, instruct_attempt);
             if (error_index.size() == 0)
@@ -78,11 +78,11 @@ void shift_error_chars(std::string &current_string, std::string possible_strings
     }
 }
 
-long combination_result(int r, int n)
+long perm_result(int r, int n)
 {
     if (r == n)
         return n;
-    return factorial(n) / (factorial(r) * factorial(n - r));
+    return factorial(n) / factorial(r) * factorial(n - r);
 }
 
 long factorial(int n)
@@ -111,12 +111,13 @@ std::vector<int> get_error_index_list(std::string bar_code, std::string print_in
 {
     std::vector<int> error_index_list;
     std::string printed_code = "";
+    int print_char_index = 0;
     for (int i = 0; i < bar_code.size(); i++)
     {
-        for (char c : print_instructions)
-        {
-            printed_code += c;
-        }
+        if (print_char_index >= print_instructions.size())
+            print_char_index = 0;
+        printed_code += print_instructions[print_char_index];
+        print_char_index++;
     }
 
     for (int i = 0; i < bar_code.size(); i++)
@@ -138,4 +139,5 @@ int get_error_index(char error_char, std::string print_instructions)
 
     return -999;
 }
+
 
