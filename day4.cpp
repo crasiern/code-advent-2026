@@ -24,11 +24,15 @@ int main()
     int instruction_count = 0;
 
     std::string input{};
+    char white_space = '\n';
+    std::string barcode = "";
     while (std::getline(inf, input))
     {
-        instruction_count += code_cracker(input);
+        barcode += input;
     }
-
+    barcode.erase(std::remove(barcode.begin(), barcode.end(), '\n'), barcode.end());
+    std::cout << barcode.size() << "\n";
+    instruction_count += code_cracker(barcode);
     std::cout << "Total number of required instructions is: " << instruction_count << "\n";
 
     return 0;
@@ -49,6 +53,8 @@ int code_cracker(std::string bar_code)
     if (possible_instructions == "")
         return 1;
 
+    std::cout << "Possible Instructions: " << possible_instructions << "\n";
+
     for (;;)
     {
         if (instruct_attempt.size() > bar_code.size())
@@ -62,6 +68,7 @@ int code_cracker(std::string bar_code)
             shift_error_chars(instruct_attempt, possible_instructions, error_index);
         }
         instruct_attempt += possible_instructions[0];
+        std::cout << "New size: " << instruct_attempt.size() << "\n";
     }
     std::cout << bar_code << "\n";
     return -999;
